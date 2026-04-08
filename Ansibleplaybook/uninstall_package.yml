@@ -1,0 +1,14 @@
+---
+ - name: my test playbook
+   hosts: all
+   become: true
+   tasks:
+     - name: stop httpd
+       service:
+        name: httpd
+        state: stopped
+     - name: uninstall  package
+       yum:
+        name: httpd
+        state: removed
+   

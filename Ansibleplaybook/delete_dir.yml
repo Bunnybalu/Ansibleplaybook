@@ -1,0 +1,12 @@
+---
+ - name: this playbook will delete directory
+   become: true
+   hosts: all
+   tasks:
+     - name: delete the directory
+       file:
+         path: /home/ansadmin/dir1
+         state: absent
+
+
+

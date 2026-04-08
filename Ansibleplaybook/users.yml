@@ -1,0 +1,14 @@
+---
+ - name: My test playbook
+   hosts: all
+   become: true
+   tasks:
+   - name: add list of user
+     user:
+       name: "{{ item }}"
+       state: present
+     loop:
+          - raj
+          - nagashree
+          - sai
+

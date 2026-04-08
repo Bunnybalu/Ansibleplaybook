@@ -1,0 +1,16 @@
+---
+ - name: my test playbook
+   become: true
+   hosts: all
+   tasks:
+     - name: install httpd
+       yum:
+         name: httpd
+         state: installed
+
+   handlers:
+     - name: start apache
+       service:
+         name: httpd
+         state: started
+

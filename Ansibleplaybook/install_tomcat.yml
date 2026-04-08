@@ -1,0 +1,45 @@
+---
+ - name: test my playbook
+   hosts: all
+   become: true
+   vars:
+     tomcat_version: 11.0.2
+   tasks:
+    - name: install java package on RedHat
+      yum:
+         name: java
+         state: installed
+      when: ansible_os_family == "RedHat"
+
+    - name: install java package on Debian
+      apt:
+         name: default-jdk
+         state: installed
+      when: ansible_os_family == "Debian"
+
+    - name: download tomcat
+      get_url:
+         url: https://dlcdn.apache.org/tomcat/tomcat-11/v11.0.21/bin/apache-tomcat-11.0.21.tar.gz
+         dest: /opt
+    
+
+    - name: unzip downloaded tomcat packages
+      unarchive:
+         src: /opt/apache-tomcat-11.0.21.tar.gz
+         dest: /opt
+         remote_src: yes
+
+    - name: add execution permission startup.sh file
+      file:
+        path: /opt/apache-tomcat-11.0.21/bin/startup.sh
+        mode: 0755
+
+    - name: start tomcat service
+      shell: nohup ./startup.sh
+      args:
+         chdir: /opt/apache-tomcat-11.0.21/bin
+
+
+      
+
+

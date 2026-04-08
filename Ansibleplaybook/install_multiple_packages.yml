@@ -1,0 +1,10 @@
+---
+ - name: My test playbook
+   hosts: all
+   become: true
+   tasks:
+     - name: install multiple packages
+       yum:
+         name: ['tree', 'git', 'which', 'docker*', 'make']
+         state: installed
+

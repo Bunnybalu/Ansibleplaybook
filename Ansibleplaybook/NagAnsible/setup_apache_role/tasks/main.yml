@@ -1,0 +1,33 @@
+---
+# tasks file for setup_apache_role
+- name: install httpd package
+  yum:
+     name: "{{ httpd_package_name }}"
+     state: present
+  when: ansible_os_family == "RedHat"
+  notify: start httpd service
+
+- name: install apache2 package
+  apt:
+     name: "{{ apache2_package_name }}"
+     state: present
+  when: ansible_os_family == "Debian"
+  notify: start apache2 service
+
+- name: remove wrong html file if exists
+  file:
+    path: /var/www/html
+    state: absent
+
+- name: ensure html directory exists
+  file:
+    path: /var/www/html
+    state: directory
+    mode: '0755'
+
+- name: copy index.html
+  copy:
+      src: index.html
+      dest: /var/www/html/index.html
+      mode: 0644
+

@@ -1,0 +1,9 @@
+---
+ - name: this test playbook
+   become: true
+   hosts: all
+   tasks:
+    - name: to install http package
+	name: httpd
+	state: installed
+

@@ -1,0 +1,10 @@
+---
+ - name: this playbook is used to create file
+   become: true
+   hosts: all
+   tasks: 
+    - name: create file
+      file:
+       path: /home/ansadmin/demofile
+       state: touch
+
